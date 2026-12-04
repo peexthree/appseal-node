@@ -1,12 +1,34 @@
+<div align="center">
+
+<a href="https://appseal.online/node">
+  <img src="https://appseal.online/ico.png" alt="Appseal Node" width="84" height="84" />
+</a>
+
 # Appseal Node
 
-**Native Windows Execution Node for AI Agents** — a pay-per-call **Model Context Protocol (MCP)** server over **Streamable HTTP**, monetized via **x402 v2** USDC micropayments on **Base** (`eip155:8453`).
+**Native Windows Execution Node for AI Agents**  
+Pay-per-call **Model Context Protocol (MCP)** server over **Streamable HTTP**, monetized via **x402 v2** USDC micropayments on **Base** (`eip155:8453`).
 
-- **Landing & Docs:** https://appseal.online/node
-- **MCP Endpoint (`POST`):** `https://mcp.appseal.online/mcp`
-- **Discovery Manifest (`GET`):** `https://mcp.appseal.online/.well-known/mcp.json`
-- **Health Check (`GET`):** `https://mcp.appseal.online/health`
-- **LLM Crawler Spec:** https://appseal.online/llms.txt
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.peexthree%2Fappseal--node-0ea5e9?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://registry.modelcontextprotocol.io/v0/servers?search=appseal-node)
+[![Transport](https://img.shields.io/badge/Transport-Streamable_HTTP-38bdf8?style=for-the-badge)](https://mcp.appseal.online/mcp)
+[![Payment](https://img.shields.io/badge/x402_v2-USDC_on_Base-10b981?style=for-the-badge&logo=coinbase&logoColor=white)](https://appseal.online/node)
+[![License](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](LICENSE)
+
+<br />
+
+<a href="https://appseal.online/node">
+  <img src="https://img.shields.io/badge/🌐_Open_Landing_&_Live_Status-090d16?style=for-the-badge&labelColor=0ea5e9" alt="Open Landing" />
+</a>
+&nbsp;
+<a href="https://mcp.appseal.online/.well-known/mcp.json">
+  <img src="https://img.shields.io/badge/📡_Discovery_Manifest_(mcp.json)-090d16?style=for-the-badge&labelColor=34d399" alt="Discovery Manifest" />
+</a>
+&nbsp;
+<a href="https://appseal.online/llms.txt">
+  <img src="https://img.shields.io/badge/🤖_LLM_Crawler_Spec_(llms.txt)-090d16?style=for-the-badge&labelColor=6366f1" alt="LLM Spec" />
+</a>
+
+</div>
 
 ---
 
@@ -14,30 +36,51 @@
 
 Cloud Linux containers fail on hardware WebGL, break Microsoft Office layouts and Excel formula recalculation, and lack local NVIDIA GPUs. **Appseal Node** gives any AI agent direct, pay-per-call access to real Windows 10/11 hardware with **zero monthly subscriptions or API keys**.
 
-- **Free Discovery (< 50 ms):** `initialize`, `ping`, `tools/list`, and `server/discover` are completely free.
-- **Pay-per-call (`tools/call`):** Automatic USDC micropayments via **x402 v2** on Base.
+```mermaid
+flowchart LR
+  Agent["🤖 AI Agent / MCP Client"] -->|"1. Free Discovery (tools/list)"| Node["🖥️ Appseal Node (mcp.appseal.online)"]
+  Agent -->|"2. tools/call + x402 USDC (Base)"| Node
+  Node --> Browser["🌐 Desktop Chrome/Edge + Direct3D WebGL"]
+  Node --> Office["📊 Native MS Office COM (Word/Excel/PPT)"]
+  Node --> GPU["⚡ NVIDIA NVENC + CUDA Whisper + libvips"]
+```
+
+- **Free Discovery (< 50 ms):** `initialize`, `ping`, `tools/list`, and `server/discover` cost **$0**.
+- **Pay-per-call (`tools/call`):** Automatic USDC micropayments via **x402 v2** on Base (`eip155:8453`).
+
+---
+
+## Endpoints
+
+| Resource | Method | URL |
+| --- | --- | --- |
+| **MCP Endpoint** | `POST` | `https://mcp.appseal.online/mcp` |
+| **Discovery Manifest** | `GET` | `https://mcp.appseal.online/.well-known/mcp.json` |
+| **Health Check** | `GET` | `https://mcp.appseal.online/health` |
+| **Landing & Live Status** | `GET` | `https://appseal.online/node` |
+| **LLM Spec** | `GET` | `https://appseal.online/llms.txt` |
 
 ---
 
 ## Available MCP Tools (7)
 
-| Tool | Category | Pricing (USDC) | Description |
+| Tool | Engine | Price (USDC) | What It Does |
 | --- | --- | --- | --- |
-| `win_gpu_browser_qa` | Direct3D 11 · WebGL | `$0.03 + $0.01/action` | Real desktop Windows Chrome/Edge with hardware WebGL, genuine Windows fonts, rAF FPS telemetry, DOM overlap/overflow detection, and post-action screenshots. |
-| `win_office_fidelity_qa` | MS Office COM | `$0.04 + $0.005/extra page` | Native Microsoft Office COM engine (`DOCX`, `XLSX`, `PPTX`) with full formula recalculation (`#REF!`, `#DIV/0!`, `#NAME?`) and pixel-accurate page/slide renders. |
-| `win_local_gpu_media` | NVENC · CUDA Whisper | `$0.02+` | Local NVIDIA NVENC video trimming & subtitle burning, `faster-whisper` CUDA audio transcription with word timestamps, and scanned PDF OCR. |
-| `win_html_to_pdf` | Print Media | `$0.02+` | Renders any public URL or raw HTML into a print-ready PDF via Windows Edge/Chrome with CSS Paged Media and Windows fonts. |
-| `win_website_perf_audit` | Core Web Vitals | `$0.035` flat | Real desktop Windows Core Web Vitals (`TTFB`, `FCP`, `LCP`, `CLS`), network breakdown, and SEO/Accessibility audit. |
-| `win_doc_convert` | Office → PDF/CSV | `$0.03` flat | Native Microsoft Office COM conversion (`DOCX`/`XLSX`/`PPTX` → `PDF`, `HTML`, `TXT`, or `CSV`) with genuine Windows fonts. |
-| `win_image_pipeline` | libvips / sharp | `$0.015` flat | High-speed image optimization, resizing, sharpening, EXIF stripping, and `WebP`/`AVIF`/`PNG`/`JPEG` conversion. |
+| `win_gpu_browser_qa` | `Direct3D 11 · WebGL` | `$0.03 + $0.01/action` | Real desktop Windows Chrome/Edge with hardware WebGL, genuine Windows fonts, rAF FPS telemetry, DOM overlap/overflow detection, and post-action screenshots. |
+| `win_office_fidelity_qa` | `MS Office COM` | `$0.04 + $0.005/page` | Native Microsoft Office COM (`DOCX`, `XLSX`, `PPTX`) with full formula recalculation (`#REF!`, `#DIV/0!`, `#NAME?`) and pixel-accurate page/slide renders. |
+| `win_local_gpu_media` | `NVENC · CUDA Whisper` | `$0.02+` | Local NVIDIA NVENC video trimming & subtitle burning, `faster-whisper` CUDA audio transcription with word timestamps, and scanned PDF OCR. |
+| `win_html_to_pdf` | `Windows Edge Print` | `$0.02+` | Renders any public URL or raw HTML into a print-ready PDF with `@media print`, SVG/Canvas, and Windows system fonts. |
+| `win_website_perf_audit` | `Core Web Vitals` | `$0.035` flat | Real desktop Windows Core Web Vitals (`TTFB`, `FCP`, `LCP`, `CLS`), network resource breakdown, and SEO/Accessibility audit. |
+| `win_doc_convert` | `Office → PDF/CSV` | `$0.03` flat | Native Microsoft Office COM conversion (`DOCX`/`XLSX`/`PPTX` → `PDF`, `HTML`, `TXT`, or `CSV`) with genuine Windows fonts. |
+| `win_image_pipeline` | `libvips / sharp` | `$0.015` flat | High-speed image optimization, resizing, sharpening, EXIF stripping, and `WebP`/`AVIF`/`PNG`/`JPEG` conversion. |
 
 ---
 
 ## Quick Connect
 
-### MCP Client Config (Streamable HTTP)
+### 1. Add to Your MCP Client
 
-Add to your MCP client configuration (Claude Desktop, Cursor, Windsurf, or custom agent):
+Works with Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client ([example config](examples/mcp-client-config.json)):
 
 ```json
 {
@@ -50,7 +93,7 @@ Add to your MCP client configuration (Claude Desktop, Cursor, Windsurf, or custo
 }
 ```
 
-### Inspect Tools via cURL
+### 2. Inspect Live Tools via cURL
 
 ```bash
 # 1. Fetch discovery manifest & live pricing
@@ -64,8 +107,9 @@ curl -fsS -X POST https://mcp.appseal.online/mcp \
 
 ---
 
-## Links
+<div align="center">
 
-- Website & Node Status: https://appseal.online/node
-- Security Scanner: https://appseal.online
-- License (docs & client configs): [MIT](LICENSE)
+Built by **[AppSeal](https://appseal.online)** · External Black-Box Security Scanner & Native Windows MCP Infrastructure  
+[Website](https://appseal.online) · [Node Docs](https://appseal.online/node) · [MIT License](LICENSE)
+
+</div>
