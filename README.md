@@ -62,7 +62,7 @@ flowchart LR
 
 ---
 
-## Available MCP Tools (11)
+## Available MCP Tools (15)
 
 | Tool | Engine | Price (USDC) | What It Does |
 | --- | --- | --- | --- |
@@ -77,6 +77,10 @@ flowchart LR
 | `win_visual_diff_qa` | `Pixel Visual Diff` | `$0.04` flat | Compares two public URLs (baseline vs candidate) in real Windows Chrome/Edge and returns pixel diff % + highlighted WebP diff image. |
 | `win_video_storyboard` | `Video → Grid` | `$0.02` flat | Probes video metadata with `ffprobe` and composites 2–12 keyframes into a single WebP storyboard grid for one-call LLM inspection. |
 | `win_page_full_pack` | `All-in-One Pack` | `$0.05` flat | Composite all-in-one inspection: clean Markdown + Core Web Vitals + SEO/A11y audit + WebP screenshot in a single call. |
+| `win_ssl_dns_headers_inspect` | `TLS · DNS · Headers` | `$0.01` flat | Fast (<500ms) domain inspector: TLS certificate expiry/SANs, A/AAAA/MX/TXT DNS records, redirect chain, and security headers. |
+| `win_dom_table_scraper` | `Tables · JSON-LD` | `$0.02` flat | Renders any SPA in Windows Chrome/Edge and extracts all HTML `<table>` elements as structured JSON alongside JSON-LD and OpenGraph. |
+| `win_image_watermark_and_collage` | `Collage · Watermark` | `$0.02` flat | Downloads 2–9 image URLs, resizes uniformly, optionally stamps a watermark, and composites them into a single WebP grid collage. |
+| `win_office_template_fill` | `DOCX/XLSX Template` | `$0.035` flat | Fills `{{variable}}` placeholders in DOCX/XLSX templates via native MS Office COM, recalculates formulas, and returns doc + PDF URLs. |
 
 ---
 
