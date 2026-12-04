@@ -1,7 +1,7 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "online.appseal/appseal-node",
-  "description": "Native Windows MCP server for AI agents (Direct3D WebGL browser QA, MS Office COM, NVENC/Whisper) with x402 USDC micropayments on Base.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.peexthree/appseal-node",
+  "description": "Windows MCP server for AI agents (WebGL browser QA, MS Office COM, NVENC) via x402 USDC.",
   "version": "1.0.0",
   "websiteUrl": "https://appseal.online/node",
   "repository": {
