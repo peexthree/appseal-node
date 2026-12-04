@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "appseal-node": {
+      "type": "streamable-http",
+      "url": "https://mcp.appseal.online/mcp"
+    }
+  }
+}
