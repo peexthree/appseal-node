@@ -62,7 +62,7 @@ flowchart LR
 
 ---
 
-## Available MCP Tools (7)
+## Available MCP Tools (11)
 
 | Tool | Engine | Price (USDC) | What It Does |
 | --- | --- | --- | --- |
@@ -73,6 +73,10 @@ flowchart LR
 | `win_website_perf_audit` | `Core Web Vitals` | `$0.035` flat | Real desktop Windows Core Web Vitals (`TTFB`, `FCP`, `LCP`, `CLS`), network resource breakdown, and SEO/Accessibility audit. |
 | `win_doc_convert` | `Office → PDF/CSV` | `$0.03` flat | Native Microsoft Office COM conversion (`DOCX`/`XLSX`/`PPTX` → `PDF`, `HTML`, `TXT`, or `CSV`) with genuine Windows fonts. |
 | `win_image_pipeline` | `libvips / sharp` | `$0.015` flat | High-speed image optimization, resizing, sharpening, EXIF stripping, and `WebP`/`AVIF`/`PNG`/`JPEG` conversion. |
+| `win_js_render_markdown` | `SPA → Markdown` | `$0.015` flat | Renders any SPA or bot-protected URL in real desktop Windows Chrome/Edge and returns clean structured Markdown, metadata, and extracted links. |
+| `win_visual_diff_qa` | `Pixel Visual Diff` | `$0.04` flat | Compares two public URLs (baseline vs candidate) in real Windows Chrome/Edge and returns pixel diff % + highlighted WebP diff image. |
+| `win_video_storyboard` | `Video → Grid` | `$0.02` flat | Probes video metadata with `ffprobe` and composites 2–12 keyframes into a single WebP storyboard grid for one-call LLM inspection. |
+| `win_page_full_pack` | `All-in-One Pack` | `$0.05` flat | Composite all-in-one inspection: clean Markdown + Core Web Vitals + SEO/A11y audit + WebP screenshot in a single call. |
 
 ---
 
